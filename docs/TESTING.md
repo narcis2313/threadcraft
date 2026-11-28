@@ -41,4 +41,4 @@ The Chromium preview displayed two panes at 1440 and 1024 px viewport settings a
 
 The clipboard-denial path, assistive technology, other browser engines, the deployed site, and remote GitHub Actions remain outside this verification. Worker failure and unavailable storage were exercised through test doubles.
 
-Earlier layout examples are available for [1440 px](screenshots/threadcraft-1440.jpg), [1024 px](screenshots/threadcraft-1024.jpg), [768 px](screenshots/threadcraft-768.jpg), [390 px](screenshots/threadcraft-390.jpg), and the [empty dark workspace](screenshots/threadcraft-empty.jpg).
+Screenshots of the deployed editor are available for [1440 px](screenshots/threadcraft-1440.jpg), [1024 px](screenshots/threadcraft-1024.jpg), [768 px](screenshots/threadcraft-768.jpg), [390 px](screenshots/threadcraft-390.jpg), and the [empty dark workspace](screenshots/threadcraft-empty.jpg).

@@ -10,7 +10,7 @@ Splitting a draft by hand means finding sensible breaks, counting characters, an
 
 ![ThreadCraft desktop editor showing source text beside editable posts with character counts and end numbering](docs/screenshots/threadcraft-1440.jpg)
 
-The screenshots show an earlier version of the interface with the same editing workflow. [Mobile editor in dark mode](docs/screenshots/threadcraft-390.jpg) · [More screenshots and browser checks](docs/TESTING.md#verification-results)
+[Mobile editor in dark mode](docs/screenshots/threadcraft-390.jpg) · [More screenshots and browser checks](docs/TESTING.md#verification-results)
 
 ## Features
 

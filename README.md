@@ -4,6 +4,10 @@ ThreadCraft is a browser-based editor for turning a long draft into a series of 
 
 Splitting a draft by hand means finding sensible breaks, counting characters, and renumbering posts when their order changes. ThreadCraft handles the initial split and keeps the original draft available while you edit the individual posts.
 
+**[Live demo](https://narcis2313.github.io/threadcraft/)** · [GitHub repository](https://github.com/narcis2313/threadcraft)
+
+[![Tests](https://github.com/narcis2313/threadcraft/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/narcis2313/threadcraft/actions/workflows/test.yml)
+
 ![ThreadCraft desktop editor showing source text beside editable posts with character counts and end numbering](docs/screenshots/threadcraft-1440.jpg)
 
 The screenshots show an earlier version of the interface with the same editing workflow. [Mobile editor in dark mode](docs/screenshots/threadcraft-390.jpg) · [More screenshots and browser checks](docs/TESTING.md#verification-results)

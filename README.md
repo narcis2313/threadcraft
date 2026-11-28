@@ -71,7 +71,7 @@ From the project directory, run `npm.cmd test` on Windows or `npm test` on macOS
 
 ThreadCraft processes drafts in the browser and has no draft upload, account, or analytics service. The page’s content security policy restricts resource loading to the app’s origin. Drafts and preferences are stored in unencrypted localStorage, which other scripts on the same origin or people with access to the browser profile may be able to read.
 
-**Settings → Clear saved data** removes the stored record and resets the current workspace. Reload or close other tabs to discard copies they already loaded. Clipboard history and exported files are managed separately by the browser and operating system.
+**Settings → Clear saved data** removes the stored record and resets the current workspace when successful. Clearing can fail if browser storage is unavailable or another tab has changed the saved record. Reload or close other tabs to discard copies they already loaded. Clipboard history and exported files are managed separately by the browser and operating system.
 
 ## Known limitations
 

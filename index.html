@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private browser workspace for splitting, editing, and exporting social threads.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>ThreadCraft · Thread editor</title>
+  <link rel="stylesheet" href="./assets/app.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#source">Skip to source editor</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>ThreadCraft</span>
+      <button id="settings-open" class="button button-quiet" type="button">Settings</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>Thread editor</h1>
+        <p>Turn long-form writing into a thread you can edit and share.</p>
+      </div>
+      <div class="workspace-status">
+        <p id="storage-status" role="status">Drafts are saved in this browser.</p>
+        <p id="feedback" role="status" aria-atomic="true"></p>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="pane" aria-labelledby="source-title">
+        <div class="pane-heading">
+          <h2 id="source-title"><label for="source">Source text</label></h2>
+          <button id="example" class="button button-quiet accent-text" type="button">Load example</button>
+        </div>
+        <textarea id="source" class="source-input" maxlength="250000" aria-describedby="source-stats"
+          placeholder="Write or paste your draft here…" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
+        <div id="source-stats" class="source-stats">
+          <span id="characters">0 characters</span>
+          <span id="words">0 words</span>
+          <span id="estimate" aria-live="polite">0 estimated posts</span>
+        </div>
+        <div class="controls">
+          <div class="settings-fields">
+            <div class="field">
+              <label for="limit">Character limit</label>
+              <input id="limit" type="number" min="1" max="5000" step="1" inputmode="numeric" required value="280" aria-describedby="source-error">
+            </div>
+            <div class="field">
+              <label for="position">Numbering</label>
+              <select id="position">
+                <option value="none">None</option>
+                <option value="prefix">Beginning</option>
+                <option value="suffix">End</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="format">Format</label>
+              <select id="format" disabled>
+                <option value="plain">1/5</option>
+                <option value="parentheses">(1/5)</option>
+              </select>
+            </div>
+          </div>
+          <p id="source-error" class="error" role="alert" hidden></p>
+          <div class="generate-row">
+            <button id="generate" class="button button-primary" type="button" disabled>Generate thread</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane output" aria-labelledby="output-title">
+        <div class="pane-heading output-heading">
+          <div class="output-title">
+            <h2 id="output-title" tabindex="-1">Thread output</h2>
+            <span id="posts-count" class="post-count">0 posts</span>
+          </div>
+          <div class="output-actions">
+            <button id="copy-all" class="button button-bordered" type="button" disabled>Copy all</button>
+            <button id="export-open" class="button button-bordered" type="button" disabled>Export</button>
+          </div>
+        </div>
+        <div class="output-toolbar">
+          <p id="output-hint">Source changes appear here when you generate again.</p>
+          <button id="add" class="button button-quiet accent-text" type="button">+ Add post</button>
+        </div>
+        <div id="empty" class="empty">
+          <h3>No posts yet</h3>
+          <p>Generate a thread from your draft or add a post to start writing here.</p>
+        </div>
+        <nav id="pagination" class="pagination" aria-label="Post pages" hidden>
+          <button id="previous" type="button" class="button button-bordered">Previous</button>
+          <span id="range"></span>
+          <button id="next" type="button" class="button button-bordered">Next</button>
+        </nav>
+        <div id="post-list" class="post-list"></div>
+      </section>
+    </div>
+
+    <noscript><p class="error">ThreadCraft needs JavaScript to split text and save drafts on this device.</p></noscript>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <h2 id="settings-title">Settings</h2>
+      <div class="field">
+        <label for="theme">Appearance</label>
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <p>Your source, posts, and settings are saved in this browser.</p>
+      <div class="dialog-actions spread">
+        <button id="clear-open" class="button button-danger" type="button">Clear saved data</button>
+        <button class="button button-primary" value="close">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-detail"></p>
+      <div class="dialog-actions">
+        <button class="button button-bordered" value="cancel" autofocus>Cancel</button>
+        <button id="confirm-action" class="button button-danger" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <form method="dialog">
+      <h2 id="export-title">Export thread</h2>
+      <p>Download the current posts in their displayed order.</p>
+      <div class="dialog-actions export-actions">
+        <button class="button button-bordered" value="cancel" autofocus>Cancel</button>
+        <button class="button button-bordered" value="txt">Plain text</button>
+        <button class="button button-bordered" value="md">Markdown</button>
+        <button class="button button-primary" value="json">JSON</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="clipboard-dialog" aria-labelledby="clipboard-title">
+    <form method="dialog">
+      <h2 id="clipboard-title">Copy text manually</h2>
+      <label for="clipboard-text">Automatic copying is unavailable. Select and copy the text below.</label>
+      <textarea id="clipboard-text" rows="6" readonly></textarea>
+      <div class="dialog-actions">
+        <button class="button button-primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="post-template">
+    <article class="post">
+      <div class="post-heading">
+        <h3 class="post-title"></h3>
+        <span class="post-usage"></span>
+      </div>
+      <div class="usage-track" aria-hidden="true"><progress max="100" value="0"></progress></div>
+      <p class="post-numbering secondary" hidden></p>
+      <textarea class="post-text" rows="3" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
+      <div class="post-actions">
+        <button class="button button-quiet accent-text" data-action="copy" type="button">Copy</button>
+        <div class="post-management">
+          <button class="button button-quiet reorder" data-action="up" type="button">↑</button>
+          <button class="button button-quiet reorder" data-action="down" type="button">↓</button>
+          <button class="button button-quiet" data-action="remove" type="button">Remove</button>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
